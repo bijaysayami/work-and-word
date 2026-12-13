@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Nav, ScrollProgress, Hero, Capabilities, Work, Clients, Testimonials, Contact } from "@/components/site/Sections";
+import { Nav, ScrollProgress, Hero, Capabilities, Approach, Work, Clients, Testimonials, Contact } from "@/components/site/Sections";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -22,6 +22,7 @@ function Index() {
       <ScrollProgress />
       <Hero />
       <Capabilities />
+      <Approach />
       <Work />
       <Clients />
       <Testimonials />

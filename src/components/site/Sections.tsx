@@ -29,7 +29,7 @@ export function Nav() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <a href="#top"><img src={logo} alt="Codeilo" className="h-6 w-auto" /></a>
         <nav className="hidden gap-8 text-sm text-muted-foreground md:flex">
-          {[["Capabilities", "#capabilities"], ["Work", "#work"], ["Clients", "#clients"], ["Testimonials", "#testimonials"]].map(([l, h]) => (
+          {[["Capabilities", "#capabilities"], ["Approach", "#approach"], ["Work", "#work"], ["Clients", "#clients"], ["Testimonials", "#testimonials"]].map(([l, h]) => (
             <a key={h} href={h} className="transition-colors hover:text-foreground">{l}</a>
           ))}
         </nav>
@@ -163,12 +163,13 @@ function ProjectCard({ p, i }: { p: (typeof projects)[number]; i: number }) {
   const onMove = (e: MouseEvent<HTMLDivElement>) => {
     if (reduce) return;
     const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
     ry.set(((e.clientX - r.left) / r.width - 0.5) * 8); rx.set(-((e.clientY - r.top) / r.height - 0.5) * 8);
   };
   const wide = i === 0;
   return (
     <motion.article variants={reveal} initial={reduce ? false : "hidden"} whileInView="show" viewport={{ once: true, margin: "-100px" }} className={wide ? "md:col-span-2" : ""}>
-      <motion.div onMouseMove={onMove} onMouseLeave={() => { rx.set(0); ry.set(0); }} style={{ rotateX: rx, rotateY: ry, transformPerspective: 1200 }} className="group relative overflow-hidden rounded-3xl border border-border bg-card">
+      <motion.div onMouseMove={onMove} onMouseLeave={() => { rx.set(0); ry.set(0); }} style={{ rotateX: rx, rotateY: ry, transformPerspective: 1200 }} className="spotlight group relative overflow-hidden rounded-3xl border border-border bg-card shadow-[0_30px_80px_-40px_var(--primary)]">
         <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Preview ${p.name} website (opens in a new tab)`} className="block aspect-video overflow-hidden border-b border-border">
           <img src={p.image} alt={`${p.name} homepage preview`} loading="lazy" width={1366} height={768} className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105" />
         </a>
@@ -196,6 +197,35 @@ export function Work() {
         <h2 className="mb-16 font-display text-4xl font-semibold md:text-6xl">Made to Make an <span className="text-gradient">Impact.</span></h2>
       </Reveal>
       <div className="grid gap-6 md:grid-cols-2">{projects.map((p, i) => <ProjectCard key={p.name} p={p} i={i} />)}</div>
+    </section>
+  );
+}
+
+const steps = [
+  { n: "01", t: "Discover", d: "We learn your business, audience and goals before writing a line of code." },
+  { n: "02", t: "Design", d: "Clear journeys and interfaces shaped around how your customers think." },
+  { n: "03", t: "Build", d: "Robust engineering across web, mobile and AI, tested at every step." },
+  { n: "04", t: "Grow", d: "Launch, measure and keep improving with SEO, marketing and support." },
+];
+
+export function Approach() {
+  return (
+    <section id="approach" className="mx-auto max-w-7xl px-6 py-32">
+      <Reveal>
+        <Eyebrow>Our Approach</Eyebrow>
+        <h2 className="mb-16 max-w-3xl font-display text-4xl font-semibold md:text-6xl">A process built for <span className="text-gradient">ambitious ideas.</span></h2>
+      </Reveal>
+      <div className="grid gap-px overflow-hidden rounded-3xl border border-border bg-border md:grid-cols-4">
+        {steps.map((s, i) => (
+          <Reveal key={s.n} delay={i * 0.08} className="h-full">
+            <div className="h-full bg-background p-8 transition-colors hover:bg-card">
+              <span className="font-display text-5xl font-semibold text-gradient">{s.n}</span>
+              <h3 className="mt-8 font-display text-2xl font-semibold">{s.t}</h3>
+              <p className="mt-3 text-muted-foreground">{s.d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
     </section>
   );
 }
@@ -329,9 +359,22 @@ export function Contact() {
           </Reveal>
         </div>
       </div>
-      <footer className="mt-16 flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
-        <img src={logo} alt="Codeilo" className="h-5 w-auto" />
-        <p>© Codeilo Solutions Pvt. Ltd. · Lalitpur, Nepal</p>
+      <footer className="mt-20 border-t border-border pt-12 text-sm text-muted-foreground">
+        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
+          <div>
+            <img src={logo} alt="Codeilo" className="h-6 w-auto" />
+            <p className="mt-4 max-w-sm">Digital engineering, mobile, growth marketing and AI — from Nepal to Australia and the UAE.</p>
+          </div>
+          <nav aria-label="Footer">
+            <p className="mb-3 font-display text-foreground">Explore</p>
+            <ul className="space-y-2">{[["Capabilities", "#capabilities"], ["Approach", "#approach"], ["Work", "#work"], ["Contact", "#contact"]].map(([l, h]) => <li key={h}><a href={h} className="transition-colors hover:text-foreground">{l}</a></li>)}</ul>
+          </nav>
+          <div>
+            <p className="mb-3 font-display text-foreground">Offices</p>
+            <ul className="space-y-2"><li>Lalitpur, Nepal</li><li>Adelaide, Australia</li><li>Dubai, UAE</li></ul>
+          </div>
+        </div>
+        <p className="mt-12 border-t border-border pt-6">© Codeilo Solutions Pvt. Ltd.</p>
       </footer>
     </section>
   );

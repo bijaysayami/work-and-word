@@ -166,3 +166,11 @@ body { font-family: var(--font-sans); }
   button:disabled, input:disabled, select:disabled, textarea:disabled,
   [aria-disabled="true"] { cursor: not-allowed; }
 }
+
+/* Premium finish: film grain and card spotlight */
+body::after { content: ""; position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: 0.05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@utility spotlight {
+  position: relative;
+  &::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity 0.4s; background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--primary-glow) 18%, transparent), transparent 45%); }
+  &:hover::before { opacity: 1; }
+}
