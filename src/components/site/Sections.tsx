@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, useScroll, AnimatePresence } from "framer-motion";
 import { useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { ArrowUpRight, Facebook, Linkedin, Mail, MapPin, Phone, Quote } from "lucide-react";
+import { useHydrated } from "@tanstack/react-router";
+import { ArrowUpRight, Facebook, Linkedin, Mail, MapPin, Pause, Phone, Play, Quote } from "lucide-react";
 import logo from "@/assets/codeilo-logo.svg";
 import { ContactForm } from "./ContactForm";
 import { Reveal } from "./Reveal";
@@ -13,7 +14,9 @@ function Eyebrow({ children }: { children: ReactNode }) {
 }
 
 export function ScrollProgress() {
-  const reduce = useReducedMotion();
+  const hydrated = useHydrated();
+  const motionPreference = useReducedMotion();
+  const reduce = hydrated && motionPreference;
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
   if (reduce) return null;
@@ -38,20 +41,54 @@ export function Nav() {
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const hydrated = useHydrated();
+  const motionPreference = useReducedMotion();
+  const reduce = hydrated && motionPreference;
   const mx = useMotionValue(0), my = useMotionValue(0);
+  const [backgroundPaused, setBackgroundPaused] = useState(false);
+  const backgroundStill = reduce || backgroundPaused;
   const sx = useSpring(mx, { stiffness: 50, damping: 20 }), sy = useSpring(my, { stiffness: 50, damping: 20 });
-  const ox = useTransform(sx, (v) => v * 40), oy = useTransform(sy, (v) => v * 40);
+  const ox = useTransform(sx, (v) => v * 110), oy = useTransform(sy, (v) => v * 85);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
-  const onMove = (e: MouseEvent) => { mx.set(e.clientX / window.innerWidth - 0.5); my.set(e.clientY / window.innerHeight - 0.5); };
+  const onMove = (e: MouseEvent<HTMLElement>) => {
+    if (backgroundStill) return;
+    const bounds = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - bounds.left) / bounds.width - 0.5);
+    my.set((e.clientY - bounds.top) / bounds.height - 0.5);
+  };
+  const resetPointer = () => { mx.set(0); my.set(0); };
   const words = "We Build What Moves Business Forward.".split(" ");
   return (
-    <section ref={heroRef} id="top" onMouseMove={onMove} className="relative flex min-h-screen items-center overflow-hidden pt-24">
+    <section ref={heroRef} id="top" onMouseMove={onMove} onMouseLeave={resetPointer} className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-24">
       <div className="grid-lines absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-      <motion.div style={{ x: ox, y: oy }} className="absolute right-[-10%] top-[10%] h-[40rem] w-[40rem] rounded-full bg-primary/40 blur-[120px]" />
-      <motion.div style={{ x: oy, y: ox }} className="absolute bottom-[-20%] left-[-10%] h-[30rem] w-[30rem] rounded-full bg-secondary/25 blur-[120px]" />
+      <motion.div aria-hidden="true" style={{ x: backgroundStill ? 0 : ox, y: backgroundStill ? 0 : oy }} className="pointer-events-none absolute right-[-10%] top-[10%] h-[40rem] w-[40rem] rounded-full bg-primary/40 blur-[120px]" />
+      <motion.div aria-hidden="true" style={{ x: backgroundStill ? 0 : oy, y: backgroundStill ? 0 : ox }} className="pointer-events-none absolute bottom-[-20%] left-[-10%] h-[30rem] w-[30rem] rounded-full bg-secondary/25 blur-[120px]" />
+      <motion.div aria-hidden="true" data-testid="hero-interactive-background" data-paused={backgroundStill ? "true" : "false"} style={{ x: backgroundStill ? 0 : ox, y: backgroundStill ? 0 : oy }} className="hero-orbits pointer-events-none absolute -right-[30%] top-[5%] h-[90%] w-[120%] text-primary-glow opacity-50 md:-right-[12%] md:w-[75%]">
+        <svg viewBox="0 0 900 900" className="h-full w-full overflow-visible" fill="none">
+          <defs>
+            <linearGradient id="hero-orbit-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop stopColor="var(--primary-glow)" stopOpacity="0.05" />
+              <stop offset="0.5" stopColor="var(--primary-glow)" stopOpacity="0.9" />
+              <stop offset="1" stopColor="var(--secondary)" stopOpacity="0.15" />
+            </linearGradient>
+          </defs>
+          <g className="hero-orbit-spin">
+            {[0, 30, 60, 90, 120, 150].map((angle) => (
+              <ellipse key={angle} cx="450" cy="450" rx="350" ry="125" transform={`rotate(${angle} 450 450)`} stroke="url(#hero-orbit-gradient)" strokeWidth="1.5" />
+            ))}
+            <circle cx="800" cy="450" r="5" fill="currentColor" />
+            <circle cx="450" cy="100" r="4" fill="currentColor" />
+            <circle cx="180" cy="620" r="3" fill="currentColor" />
+          </g>
+          <g className="hero-orbit-counter">
+            <circle cx="450" cy="450" r="390" stroke="currentColor" strokeOpacity="0.12" strokeDasharray="3 18" />
+            <circle cx="450" cy="60" r="6" fill="currentColor" />
+            <circle cx="60" cy="450" r="3" fill="currentColor" />
+          </g>
+        </svg>
+      </motion.div>
       <motion.div style={{ y: reduce ? 0 : heroY, opacity: reduce ? 1 : heroOpacity }} className="relative mx-auto w-full max-w-7xl px-6">
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-8 inline-flex rounded-full border border-border bg-card/50 px-4 py-1.5 text-xs text-muted-foreground">
           15 Years of Building Digital Possibilities · Kathmandu, Nepal
@@ -71,6 +108,10 @@ export function Hero() {
           <a href="#capabilities" className="rounded-full border border-border px-7 py-3.5 font-medium transition hover:bg-card">Explore Our Capabilities</a>
         </motion.div>
       </motion.div>
+      {!reduce && <button type="button" onClick={() => { resetPointer(); setBackgroundPaused(!backgroundPaused); }} aria-pressed={backgroundPaused} className="absolute bottom-6 right-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+        {backgroundPaused ? <Play aria-hidden="true" className="h-3.5 w-3.5" /> : <Pause aria-hidden="true" className="h-3.5 w-3.5" />}
+        {backgroundPaused ? "Resume background motion" : "Pause background motion"}
+      </button>}
     </section>
   );
 }

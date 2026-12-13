@@ -7,3 +7,5 @@
 - [x] Test submission, animation and contact layouts on desktop and mobile.
 - [x] Add and check Australia and UAE contact details on desktop and mobile.
 - [x] Add and check Facebook and LinkedIn links using the owner’s supplied profile URLs.
+- [x] Add a moving, mouse-reactive banner background with pause and reduced-motion support.
+- [x] Check banner motion, pointer response and mobile layout.
