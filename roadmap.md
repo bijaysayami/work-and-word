@@ -5,3 +5,5 @@
 - [x] Add the supplied contact details and a validated project enquiry form.
 - [x] Store enquiries securely and email the project owner.
 - [x] Test submission, animation and contact layouts on desktop and mobile.
+- [x] Add and check Australia and UAE contact details on desktop and mobile.
+- [ ] Add Facebook and LinkedIn links — waiting for the owner’s profile URLs.

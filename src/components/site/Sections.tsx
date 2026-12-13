@@ -234,6 +234,42 @@ export function Contact() {
                 <span>9851139976</span>
               </a>
             </address>
+            <div className="mt-10 space-y-8 border-t border-border pt-8">
+              <div>
+                <h3 className="mb-4 font-display text-2xl font-semibold text-gradient">Australia</h3>
+                <address className="space-y-4 not-italic">
+                  <a href="https://www.google.com/maps/search/?api=1&query=15a%20Alton%20Ave%2C%20Gilles%20Plains%20SA%205086%2C%20Adelaide" target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 text-muted-foreground transition hover:text-foreground">
+                    <MapPin aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-primary-glow" />
+                    <span>15a Alton Ave, Gilles Plains SA 5086, Adelaide.</span>
+                  </a>
+                  <a href="tel:+61410201951" className="flex items-center gap-3 text-muted-foreground transition hover:text-foreground">
+                    <Phone aria-hidden="true" className="h-5 w-5 shrink-0 text-primary-glow" />
+                    <span>0410 201 951</span>
+                  </a>
+                  <a href="mailto:australia@codeilo.com" className="flex items-center gap-3 text-muted-foreground transition hover:text-foreground">
+                    <Mail aria-hidden="true" className="h-5 w-5 shrink-0 text-primary-glow" />
+                    <span className="break-all">australia@codeilo.com</span>
+                  </a>
+                </address>
+              </div>
+              <div>
+                <h3 className="mb-4 font-display text-2xl font-semibold text-gradient">UAE</h3>
+                <address className="space-y-4 not-italic">
+                  <p className="flex items-center gap-3 text-muted-foreground">
+                    <MapPin aria-hidden="true" className="h-5 w-5 shrink-0 text-primary-glow" />
+                    <span>Dubai</span>
+                  </p>
+                  <a href="tel:+971561067220" className="flex items-center gap-3 text-muted-foreground transition hover:text-foreground">
+                    <Phone aria-hidden="true" className="h-5 w-5 shrink-0 text-primary-glow" />
+                    <span>+971 56 106 7220</span>
+                  </a>
+                  <a href="mailto:uae@codeilo.com" className="flex items-center gap-3 text-muted-foreground transition hover:text-foreground">
+                    <Mail aria-hidden="true" className="h-5 w-5 shrink-0 text-primary-glow" />
+                    <span className="break-all">uae@codeilo.com</span>
+                  </a>
+                </address>
+              </div>
+            </div>
           </Reveal>
           <Reveal direction="right" delay={0.12}>
             <ContactForm />
