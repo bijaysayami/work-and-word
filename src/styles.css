@@ -111,6 +111,7 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.68 0.16 250);
   --gradient-brand: linear-gradient(120deg, var(--primary-glow), var(--primary) 45%, var(--secondary));
+  --gradient-text: radial-gradient(circle at 18% 22%, var(--primary-foreground) 0%, transparent 30%), radial-gradient(circle at 78% 65%, var(--primary-glow) 0%, transparent 38%), linear-gradient(115deg, var(--secondary), var(--primary-glow) 42%, var(--primary) 72%, var(--secondary));
 }
 
 @layer base {
@@ -125,9 +126,11 @@
 }
 
 @utility text-gradient {
-  background-image: var(--gradient-brand);
+  background-image: var(--gradient-text);
+  background-size: 180% 180%;
   background-clip: text;
   color: transparent;
+  animation: gradient-texture 9s ease-in-out infinite alternate;
 }
 @utility bg-gradient-brand {
   background-image: var(--gradient-brand);
@@ -137,7 +140,11 @@
   background-size: 64px 64px;
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes gradient-texture { from { background-position: 0% 35%; } to { background-position: 100% 65%; } }
 @utility animate-marquee { animation: marquee 40s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .animate-marquee { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .text-gradient { animation: none; }
+  html { scroll-behavior: auto; }
+}
 html { scroll-behavior: smooth; }
 body { font-family: var(--font-sans); }

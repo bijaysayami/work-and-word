@@ -1,13 +1,23 @@
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, AnimatePresence } from "framer-motion";
-import { useState, type MouseEvent, type ReactNode } from "react";
-import { ArrowUpRight, Quote } from "lucide-react";
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, useScroll, AnimatePresence } from "framer-motion";
+import { useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { ArrowUpRight, Mail, MapPin, Phone, Quote } from "lucide-react";
 import logo from "@/assets/codeilo-logo.svg";
+import { ContactForm } from "./ContactForm";
+import { Reveal } from "./Reveal";
 import { projects, clients, testimonials } from "./data";
 
 const reveal = { hidden: { opacity: 0, y: 40 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const } } };
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="mb-4 font-display text-xs uppercase tracking-[0.3em] text-primary-glow">{children}</p>;
+}
+
+export function ScrollProgress() {
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+  if (reduce) return null;
+  return <motion.div aria-hidden="true" style={{ scaleX }} className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-gradient-brand" />;
 }
 
 export function Nav() {
@@ -27,24 +37,29 @@ export function Nav() {
 }
 
 export function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
   const mx = useMotionValue(0), my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 50, damping: 20 }), sy = useSpring(my, { stiffness: 50, damping: 20 });
   const ox = useTransform(sx, (v) => v * 40), oy = useTransform(sy, (v) => v * 40);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
   const onMove = (e: MouseEvent) => { mx.set(e.clientX / window.innerWidth - 0.5); my.set(e.clientY / window.innerHeight - 0.5); };
   const words = "We Build What Moves Business Forward.".split(" ");
   return (
-    <section id="top" onMouseMove={onMove} className="relative flex min-h-screen items-center overflow-hidden pt-24">
+    <section ref={heroRef} id="top" onMouseMove={onMove} className="relative flex min-h-screen items-center overflow-hidden pt-24">
       <div className="grid-lines absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
       <motion.div style={{ x: ox, y: oy }} className="absolute right-[-10%] top-[10%] h-[40rem] w-[40rem] rounded-full bg-primary/40 blur-[120px]" />
       <motion.div style={{ x: oy, y: ox }} className="absolute bottom-[-20%] left-[-10%] h-[30rem] w-[30rem] rounded-full bg-secondary/25 blur-[120px]" />
-      <div className="relative mx-auto w-full max-w-7xl px-6">
+      <motion.div style={{ y: reduce ? 0 : heroY, opacity: reduce ? 1 : heroOpacity }} className="relative mx-auto w-full max-w-7xl px-6">
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-8 inline-flex rounded-full border border-border bg-card/50 px-4 py-1.5 text-xs text-muted-foreground">
           15 Years of Building Digital Possibilities · Kathmandu, Nepal
         </motion.p>
         <h1 className="max-w-5xl font-display text-5xl font-semibold leading-[1.02] tracking-tight md:text-8xl">
           {words.map((w, i) => (
             <span key={i} className="inline-block overflow-hidden pr-[0.25em] align-bottom">
-              <motion.span initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ delay: 0.1 * i, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className={`inline-block ${i >= 3 ? "text-gradient" : ""}`}>{w}</motion.span>
+              <motion.span initial={reduce ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ delay: 0.1 * i, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className={`inline-block ${i >= 3 ? "text-gradient" : ""}`}>{w}</motion.span>
             </span>
           ))}
         </h1>
@@ -55,7 +70,7 @@ export function Hero() {
           <a href="#contact" className="rounded-full bg-gradient-brand px-7 py-3.5 font-medium text-primary-foreground shadow-[0_0_40px_-5px_var(--primary)] transition hover:scale-105">Let's Build Something</a>
           <a href="#capabilities" className="rounded-full border border-border px-7 py-3.5 font-medium transition hover:bg-card">Explore Our Capabilities</a>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }
@@ -71,11 +86,14 @@ export function Capabilities() {
   const [open, setOpen] = useState(0);
   return (
     <section id="capabilities" className="mx-auto max-w-7xl px-6 py-32">
-      <Eyebrow>Capabilities</Eyebrow>
-      <h2 className="mb-16 font-display text-4xl font-semibold md:text-6xl">One Partner. <span className="text-gradient">Infinite Possibilities.</span></h2>
+      <Reveal>
+        <Eyebrow>Capabilities</Eyebrow>
+        <h2 className="mb-16 font-display text-4xl font-semibold md:text-6xl">One Partner. <span className="text-gradient">Infinite Possibilities.</span></h2>
+      </Reveal>
       <div className="divide-y divide-border border-y border-border">
         {caps.map((c, idx) => (
-          <button key={c.n} onClick={() => setOpen(idx)} onMouseEnter={() => setOpen(idx)} className="group block w-full py-8 text-left">
+          <Reveal key={c.n} delay={idx * 0.06}>
+          <button onClick={() => setOpen(idx)} onMouseEnter={() => setOpen(idx)} className="group block w-full py-8 text-left">
             <div className="flex items-baseline gap-6">
               <span className="font-display text-sm text-primary-glow">{c.n}</span>
               <span className={`font-display text-3xl font-medium transition-all md:text-5xl ${open === idx ? "translate-x-4 text-foreground" : "text-muted-foreground"}`}>{c.t}</span>
@@ -91,6 +109,7 @@ export function Capabilities() {
               )}
             </AnimatePresence>
           </button>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -107,7 +126,7 @@ function ProjectCard({ p, i }: { p: (typeof projects)[number]; i: number }) {
   };
   const wide = i === 0;
   return (
-    <motion.article variants={reveal} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }} className={wide ? "md:col-span-2" : ""}>
+    <motion.article variants={reveal} initial={reduce ? false : "hidden"} whileInView="show" viewport={{ once: true, margin: "-100px" }} className={wide ? "md:col-span-2" : ""}>
       <motion.div onMouseMove={onMove} onMouseLeave={() => { rx.set(0); ry.set(0); }} style={{ rotateX: rx, rotateY: ry, transformPerspective: 1200 }} className="group relative overflow-hidden rounded-3xl border border-border bg-card">
         <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Preview ${p.name} website (opens in a new tab)`} className="block aspect-video overflow-hidden border-b border-border">
           <img src={p.image} alt={`${p.name} homepage preview`} loading="lazy" width={1366} height={768} className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105" />
@@ -131,8 +150,10 @@ function ProjectCard({ p, i }: { p: (typeof projects)[number]; i: number }) {
 export function Work() {
   return (
     <section id="work" className="mx-auto max-w-7xl px-6 py-32">
-      <Eyebrow>Selected Work</Eyebrow>
-      <h2 className="mb-16 font-display text-4xl font-semibold md:text-6xl">Made to Make an <span className="text-gradient">Impact.</span></h2>
+      <Reveal>
+        <Eyebrow>Selected Work</Eyebrow>
+        <h2 className="mb-16 font-display text-4xl font-semibold md:text-6xl">Made to Make an <span className="text-gradient">Impact.</span></h2>
+      </Reveal>
       <div className="grid gap-6 md:grid-cols-2">{projects.map((p, i) => <ProjectCard key={p.name} p={p} i={i} />)}</div>
     </section>
   );
@@ -142,10 +163,10 @@ export function Clients() {
   const row = [...clients, ...clients];
   return (
     <section id="clients" className="border-y border-border py-24">
-      <div className="mx-auto max-w-7xl px-6 text-center">
+      <Reveal className="mx-auto max-w-7xl px-6 text-center">
         <Eyebrow>Valued Clients</Eyebrow>
-        <h2 className="mb-14 font-display text-3xl font-semibold md:text-5xl">Trusted by businesses that think ahead.</h2>
-      </div>
+        <h2 className="mb-14 font-display text-3xl font-semibold md:text-5xl">Trusted by businesses that <span className="text-gradient">think ahead.</span></h2>
+      </Reveal>
       <div className="group relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
         <div className="animate-marquee flex w-max gap-6 group-hover:[animation-play-state:paused]">
           {row.map((c, i) => (
@@ -165,8 +186,9 @@ export function Testimonials() {
   return (
     <section id="testimonials" className="relative mx-auto max-w-5xl overflow-hidden px-6 py-32">
       <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-[120px]" />
-      <div className="relative text-center">
+      <Reveal className="relative text-center">
         <Eyebrow>Client Voices</Eyebrow>
+        <h2 className="mb-10 font-display text-4xl font-semibold md:text-6xl">Built on <span className="text-gradient">partnership.</span></h2>
         <Quote className="mx-auto mb-8 h-12 w-12 text-primary-glow" />
         <AnimatePresence mode="wait">
           <motion.figure key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5 }}>
@@ -182,21 +204,45 @@ export function Testimonials() {
             <button key={k} aria-label={`Show testimonial ${k + 1}`} onClick={() => setI(k)} className={`h-2 rounded-full transition-all ${k === i ? "w-10 bg-primary-glow" : "w-2 bg-muted-foreground/40"}`} />
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
 
 export function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-7xl px-6 pb-16 pt-32">
-      <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-brand p-12 md:p-20">
-        <h2 className="max-w-3xl font-display text-4xl font-semibold text-primary-foreground md:text-7xl">Think Beyond Digital. Build What's Next.</h2>
-        <a href="mailto:hello@codeilo.com" className="mt-10 inline-flex items-center gap-2 rounded-full bg-background px-7 py-3.5 font-medium text-foreground transition hover:scale-105">Let's Build Something <ArrowUpRight className="h-4 w-4" /></a>
+    <section id="contact" className="mx-auto max-w-7xl scroll-mt-20 px-6 pb-16 pt-32">
+      <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card/30 p-6 md:p-10 lg:p-14">
+        <div className="grid-lines absolute inset-0 opacity-20 [mask-image:linear-gradient(to_bottom_right,black,transparent_70%)]" />
+        <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-[100px]" />
+        <div className="relative grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <Reveal direction="left" className="lg:sticky lg:top-28">
+            <Eyebrow>Contact Codeilo</Eyebrow>
+            <h2 className="font-display text-4xl font-semibold leading-tight md:text-6xl">Think beyond digital. <span className="text-gradient">Build what's next.</span></h2>
+            <p className="mt-6 max-w-md text-lg text-muted-foreground">Have an idea, a challenge or a project in mind? Share the details and let's explore what's possible.</p>
+            <address className="mt-10 space-y-5 not-italic">
+              <a href="https://www.google.com/maps/search/?api=1&query=Savyatangar%2C%20Thasikhel%2C%20Lalitpur-14" target="_blank" rel="noopener noreferrer" className="group flex items-start gap-4 text-muted-foreground transition hover:text-foreground">
+                <span className="rounded-xl border border-border bg-background/60 p-3 text-primary-glow"><MapPin className="h-5 w-5" /></span>
+                <span className="pt-2">Savyatangar, Thasikhel,<br />Lalitpur-14</span>
+              </a>
+              <a href="mailto:info@codeilo.com" className="group flex items-center gap-4 text-muted-foreground transition hover:text-foreground">
+                <span className="rounded-xl border border-border bg-background/60 p-3 text-primary-glow"><Mail className="h-5 w-5" /></span>
+                <span>info@codeilo.com</span>
+              </a>
+              <a href="tel:+9779851139976" className="group flex items-center gap-4 text-muted-foreground transition hover:text-foreground">
+                <span className="rounded-xl border border-border bg-background/60 p-3 text-primary-glow"><Phone className="h-5 w-5" /></span>
+                <span>9851139976</span>
+              </a>
+            </address>
+          </Reveal>
+          <Reveal direction="right" delay={0.12}>
+            <ContactForm />
+          </Reveal>
+        </div>
       </div>
       <footer className="mt-16 flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
         <img src={logo} alt="Codeilo" className="h-5 w-auto" />
-        <p>© Codeilo Solutions Pvt. Ltd. · Kathmandu, Nepal</p>
+        <p>© Codeilo Solutions Pvt. Ltd. · Lalitpur, Nepal</p>
       </footer>
     </section>
   );

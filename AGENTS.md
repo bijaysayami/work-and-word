@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Site portfolio and sample client/testimonial content lives in src/components/site/data.ts so it can be updated in one place; portfolio descriptions use verified public content without inferring delivered services or technology stacks.
 - Animations use framer-motion; respect reduced motion.
+- Contact enquiries use TanStack server functions with shared validation and Lovable Cloud storage so browser code never handles privileged credentials.
