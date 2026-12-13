@@ -34,3 +34,4 @@ use the editor.
 - Animations use framer-motion; respect reduced motion.
 - Decorative hero orbit motion uses lightweight SVG/CSS with Framer Motion pointer springs; keep it non-interactive and pausable to preserve readable, accessible content.
 - Contact enquiries use TanStack server functions with shared validation and Lovable Cloud storage so browser code never handles privileged credentials.
+- Desktop brand cursors use CSS SVG cursor images with native fallbacks; retain text and disabled cursors so controls remain recognizable.

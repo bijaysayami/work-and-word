@@ -153,3 +153,16 @@
 }
 html { scroll-behavior: smooth; }
 body { font-family: var(--font-sans); }
+
+/* Native cursor images keep accurate hotspots without a delayed mouse follower. */
+@media (hover: hover) and (pointer: fine) {
+  html, body {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M4%203v23l6-6%205%2010%205-2-5-10h9Z%22%20fill%3D%22%23215FAC%22%20stroke%3D%22%23EAF2FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 4 3, auto;
+  }
+  a, button, select, summary, [role="button"], label[for] {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M11%2017V5a2%202%200%200%201%204%200v9-2a2%202%200%200%201%204%200v2a2%202%200%200%201%204%200v2a2%202%200%200%201%204%200v7c0%204-3%207-7%207h-3c-3%200-5-2-7-5l-5-7a2.5%202.5%200%200%201%204-3Z%22%20fill%3D%22%23215FAC%22%20stroke%3D%22%23EAF2FF%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 13 3, pointer;
+  }
+  input, textarea, [contenteditable="true"] { cursor: text; }
+  button:disabled, input:disabled, select:disabled, textarea:disabled,
+  [aria-disabled="true"] { cursor: not-allowed; }
+}
