@@ -1,0 +1,205 @@
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, AnimatePresence } from "framer-motion";
+import { useState, type MouseEvent, type ReactNode } from "react";
+import { ArrowUpRight, Quote } from "lucide-react";
+import logo from "@/assets/codeilo-logo.svg";
+import { projects, clients, testimonials } from "./data";
+
+const reveal = { hidden: { opacity: 0, y: 40 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const } } };
+
+function Eyebrow({ children }: { children: ReactNode }) {
+  return <p className="mb-4 font-display text-xs uppercase tracking-[0.3em] text-primary-glow">{children}</p>;
+}
+
+export function Nav() {
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/60 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <a href="#top"><img src={logo} alt="Codeilo" className="h-6 w-auto" /></a>
+        <nav className="hidden gap-8 text-sm text-muted-foreground md:flex">
+          {[["Capabilities", "#capabilities"], ["Work", "#work"], ["Clients", "#clients"], ["Testimonials", "#testimonials"]].map(([l, h]) => (
+            <a key={h} href={h} className="transition-colors hover:text-foreground">{l}</a>
+          ))}
+        </nav>
+        <a href="#contact" className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary-glow">Let's Talk</a>
+      </div>
+    </header>
+  );
+}
+
+export function Hero() {
+  const mx = useMotionValue(0), my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 50, damping: 20 }), sy = useSpring(my, { stiffness: 50, damping: 20 });
+  const ox = useTransform(sx, (v) => v * 40), oy = useTransform(sy, (v) => v * 40);
+  const onMove = (e: MouseEvent) => { mx.set(e.clientX / window.innerWidth - 0.5); my.set(e.clientY / window.innerHeight - 0.5); };
+  const words = "We Build What Moves Business Forward.".split(" ");
+  return (
+    <section id="top" onMouseMove={onMove} className="relative flex min-h-screen items-center overflow-hidden pt-24">
+      <div className="grid-lines absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
+      <motion.div style={{ x: ox, y: oy }} className="absolute right-[-10%] top-[10%] h-[40rem] w-[40rem] rounded-full bg-primary/40 blur-[120px]" />
+      <motion.div style={{ x: oy, y: ox }} className="absolute bottom-[-20%] left-[-10%] h-[30rem] w-[30rem] rounded-full bg-secondary/25 blur-[120px]" />
+      <div className="relative mx-auto w-full max-w-7xl px-6">
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-8 inline-flex rounded-full border border-border bg-card/50 px-4 py-1.5 text-xs text-muted-foreground">
+          15 Years of Building Digital Possibilities · Kathmandu, Nepal
+        </motion.p>
+        <h1 className="max-w-5xl font-display text-5xl font-semibold leading-[1.02] tracking-tight md:text-8xl">
+          {words.map((w, i) => (
+            <span key={i} className="inline-block overflow-hidden pr-[0.25em] align-bottom">
+              <motion.span initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ delay: 0.1 * i, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className={`inline-block ${i >= 3 ? "text-gradient" : ""}`}>{w}</motion.span>
+            </span>
+          ))}
+        </h1>
+        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }} className="mt-8 max-w-xl text-lg text-muted-foreground">
+          From powerful digital platforms to intelligent AI solutions, we help businesses turn ambitious ideas into extraordinary digital experiences.
+        </motion.p>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="mt-10 flex flex-wrap gap-4">
+          <a href="#contact" className="rounded-full bg-gradient-brand px-7 py-3.5 font-medium text-primary-foreground shadow-[0_0_40px_-5px_var(--primary)] transition hover:scale-105">Let's Build Something</a>
+          <a href="#capabilities" className="rounded-full border border-border px-7 py-3.5 font-medium transition hover:bg-card">Explore Our Capabilities</a>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+const caps = [
+  { n: "01", t: "Digital Engineering", s: "We transform ideas into powerful digital products.", i: ["Corporate websites", "E-commerce platforms", "Custom web applications", "Enterprise & SaaS platforms", "API integrations"] },
+  { n: "02", t: "Mobile Experiences", s: "Applications that connect people, businesses and possibilities.", i: ["iOS applications", "Android applications", "Cross-platform development", "Customer-facing apps"] },
+  { n: "03", t: "Growth & Digital Marketing", s: "Technology gets you online. Strategy gets you growing.", i: ["SEO & Technical SEO", "Conversion optimization", "Lead generation", "Performance marketing"] },
+  { n: "04", t: "AI & Intelligent Automation", s: "Make your business smarter, faster and more efficient.", i: ["AI chatbots & assistants", "Business process automation", "Document processing", "Custom AI solutions"] },
+];
+
+export function Capabilities() {
+  const [open, setOpen] = useState(0);
+  return (
+    <section id="capabilities" className="mx-auto max-w-7xl px-6 py-32">
+      <Eyebrow>Capabilities</Eyebrow>
+      <h2 className="mb-16 font-display text-4xl font-semibold md:text-6xl">One Partner. <span className="text-gradient">Infinite Possibilities.</span></h2>
+      <div className="divide-y divide-border border-y border-border">
+        {caps.map((c, idx) => (
+          <button key={c.n} onClick={() => setOpen(idx)} onMouseEnter={() => setOpen(idx)} className="group block w-full py-8 text-left">
+            <div className="flex items-baseline gap-6">
+              <span className="font-display text-sm text-primary-glow">{c.n}</span>
+              <span className={`font-display text-3xl font-medium transition-all md:text-5xl ${open === idx ? "translate-x-4 text-foreground" : "text-muted-foreground"}`}>{c.t}</span>
+            </div>
+            <AnimatePresence initial={false}>
+              {open === idx && (
+                <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                  <div className="grid gap-6 pl-14 pt-6 md:grid-cols-2">
+                    <p className="text-lg text-muted-foreground">{c.s}</p>
+                    <ul className="flex flex-wrap gap-2">{c.i.map((x) => <li key={x} className="rounded-full border border-border bg-card px-3 py-1 text-sm">{x}</li>)}</ul>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ProjectCard({ p, i }: { p: (typeof projects)[number]; i: number }) {
+  const rx = useMotionValue(0), ry = useMotionValue(0);
+  const reduce = useReducedMotion();
+  const onMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (reduce) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    ry.set(((e.clientX - r.left) / r.width - 0.5) * 8); rx.set(-((e.clientY - r.top) / r.height - 0.5) * 8);
+  };
+  const wide = i % 3 === 0;
+  return (
+    <motion.article variants={reveal} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }} className={wide ? "md:col-span-2" : ""}>
+      <motion.div onMouseMove={onMove} onMouseLeave={() => { rx.set(0); ry.set(0); }} style={{ rotateX: rx, rotateY: ry, transformPerspective: 1200 }} className="group relative overflow-hidden rounded-3xl border border-border bg-card">
+        <div className={`overflow-hidden ${wide ? "aspect-[21/9]" : "aspect-[4/3]"}`}>
+          <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+        </div>
+        <div className="absolute inset-0 bg-linear-to-t from-background via-background/40 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
+          <div className="mb-3 flex flex-wrap gap-2 text-xs">
+            <span className="rounded-full bg-primary px-3 py-1 text-primary-foreground">{p.industry}</span>
+            {p.services.map((s) => <span key={s} className="rounded-full border border-border bg-background/50 px-3 py-1 backdrop-blur">{s}</span>)}
+          </div>
+          <h3 className="font-display text-2xl font-semibold md:text-4xl">{p.name}</h3>
+          <p className="mt-2 max-w-xl text-muted-foreground">{p.description}</p>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-secondary">{p.tech.join(" · ")}</p>
+            <a href={p.href} className="inline-flex items-center gap-1 text-sm font-medium text-primary-glow">View project <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1" /></a>
+          </div>
+        </div>
+      </motion.div>
+    </motion.article>
+  );
+}
+
+export function Work() {
+  return (
+    <section id="work" className="mx-auto max-w-7xl px-6 py-32">
+      <Eyebrow>Selected Work</Eyebrow>
+      <h2 className="mb-16 font-display text-4xl font-semibold md:text-6xl">Made to Make an <span className="text-gradient">Impact.</span></h2>
+      <div className="grid gap-6 md:grid-cols-2">{projects.map((p, i) => <ProjectCard key={p.name} p={p} i={i} />)}</div>
+    </section>
+  );
+}
+
+export function Clients() {
+  const row = [...clients, ...clients];
+  return (
+    <section id="clients" className="border-y border-border py-24">
+      <div className="mx-auto max-w-7xl px-6 text-center">
+        <Eyebrow>Valued Clients</Eyebrow>
+        <h2 className="mb-14 font-display text-3xl font-semibold md:text-5xl">Trusted by businesses that think ahead.</h2>
+      </div>
+      <div className="group relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
+        <div className="animate-marquee flex w-max gap-6 group-hover:[animation-play-state:paused]">
+          {row.map((c, i) => (
+            <div key={i} aria-hidden={i >= clients.length} className="flex h-24 w-56 shrink-0 items-center justify-center rounded-2xl border border-border bg-card/60 font-display text-lg font-semibold text-muted-foreground grayscale transition hover:border-primary hover:text-foreground">
+              {c}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Testimonials() {
+  const [i, setI] = useState(0);
+  const t = testimonials[i] ?? testimonials[0]!;
+  return (
+    <section id="testimonials" className="relative mx-auto max-w-5xl overflow-hidden px-6 py-32">
+      <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-[120px]" />
+      <div className="relative text-center">
+        <Eyebrow>Client Voices</Eyebrow>
+        <Quote className="mx-auto mb-8 h-12 w-12 text-primary-glow" />
+        <AnimatePresence mode="wait">
+          <motion.figure key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5 }}>
+            <blockquote className="font-display text-2xl font-medium leading-snug md:text-4xl">“{t.quote}”</blockquote>
+            <figcaption className="mt-8">
+              <span className="block font-semibold">{t.name}</span>
+              <span className="text-sm text-muted-foreground">{t.role}</span>
+            </figcaption>
+          </motion.figure>
+        </AnimatePresence>
+        <div className="mt-10 flex justify-center gap-3">
+          {testimonials.map((_, k) => (
+            <button key={k} aria-label={`Show testimonial ${k + 1}`} onClick={() => setI(k)} className={`h-2 rounded-full transition-all ${k === i ? "w-10 bg-primary-glow" : "w-2 bg-muted-foreground/40"}`} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Contact() {
+  return (
+    <section id="contact" className="mx-auto max-w-7xl px-6 pb-16 pt-32">
+      <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-brand p-12 md:p-20">
+        <h2 className="max-w-3xl font-display text-4xl font-semibold text-primary-foreground md:text-7xl">Think Beyond Digital. Build What's Next.</h2>
+        <a href="mailto:hello@codeilo.com" className="mt-10 inline-flex items-center gap-2 rounded-full bg-background px-7 py-3.5 font-medium text-foreground transition hover:scale-105">Let's Build Something <ArrowUpRight className="h-4 w-4" /></a>
+      </div>
+      <footer className="mt-16 flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
+        <img src={logo} alt="Codeilo" className="h-5 w-auto" />
+        <p>© Codeilo Solutions Pvt. Ltd. · Kathmandu, Nepal</p>
+      </footer>
+    </section>
+  );
+}

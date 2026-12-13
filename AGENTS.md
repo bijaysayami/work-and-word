@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site sample content (projects, clients, testimonials) lives in src/components/site/data.ts so it can be swapped for real content in one place.
+- Animations use framer-motion; respect reduced motion.
