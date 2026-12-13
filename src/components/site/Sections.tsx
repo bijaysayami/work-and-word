@@ -1,6 +1,6 @@
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, useScroll, AnimatePresence } from "framer-motion";
 import { useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { ArrowUpRight, Mail, MapPin, Phone, Quote } from "lucide-react";
+import { ArrowUpRight, Facebook, Linkedin, Mail, MapPin, Phone, Quote } from "lucide-react";
 import logo from "@/assets/codeilo-logo.svg";
 import { ContactForm } from "./ContactForm";
 import { Reveal } from "./Reveal";
@@ -234,6 +234,18 @@ export function Contact() {
                 <span>9851139976</span>
               </a>
             </address>
+            <nav aria-label="Codeilo social profiles" className="mt-8 flex flex-wrap gap-3">
+              <a href="https://www.facebook.com/codeilo" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+                <Facebook aria-hidden="true" className="h-5 w-5 text-primary-glow" />
+                Facebook
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+              <a href="https://np.linkedin.com/company/codeilo-solutions" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+                <Linkedin aria-hidden="true" className="h-5 w-5 text-primary-glow" />
+                LinkedIn
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            </nav>
             <div className="mt-10 space-y-8 border-t border-border pt-8">
               <div>
                 <h3 className="mb-4 font-display text-2xl font-semibold text-gradient">Australia</h3>

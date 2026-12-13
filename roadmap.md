@@ -6,4 +6,4 @@
 - [x] Store enquiries securely and email the project owner.
 - [x] Test submission, animation and contact layouts on desktop and mobile.
 - [x] Add and check Australia and UAE contact details on desktop and mobile.
-- [ ] Add Facebook and LinkedIn links — waiting for the owner’s profile URLs.
+- [x] Add and check Facebook and LinkedIn links using the owner’s supplied profile URLs.
