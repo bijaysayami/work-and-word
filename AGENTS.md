@@ -30,5 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Site sample content (projects, clients, testimonials) lives in src/components/site/data.ts so it can be swapped for real content in one place.
+- Site portfolio and sample client/testimonial content lives in src/components/site/data.ts so it can be updated in one place; portfolio descriptions use verified public content without inferring delivered services or technology stacks.
 - Animations use framer-motion; respect reduced motion.

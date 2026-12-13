@@ -1,16 +1,19 @@
-import fintech from "@/assets/work-fintech.jpg.asset.json";
-import ecommerce from "@/assets/work-ecommerce.jpg.asset.json";
-import ai from "@/assets/work-ai.jpg.asset.json";
-import mobile from "@/assets/work-mobile.jpg.asset.json";
+import prabhu from "@/assets/portfolio-prabhu-insurance.png.asset.json";
+import smartpaani from "@/assets/portfolio-smartpaani.png.asset.json";
+import himalaya from "@/assets/portfolio-himalaya-guides.png.asset.json";
+import dignity from "@/assets/portfolio-dignity-initiative.png.asset.json";
+import wetc from "@/assets/portfolio-wetc.png.asset.json";
 
-// SAMPLE CONTENT — replace with real Codeilo projects, clients and testimonials.
+// Owner-supplied portfolio websites; descriptions reflect their public content.
 export const projects = [
-  { name: "Sample Project — Finance Dashboard", industry: "Fintech", services: ["Web App", "UI/UX"], description: "A real-time analytics portal turning complex financial data into clear decisions.", tech: ["React", "Laravel", "Node.js"], image: fintech.url, href: "#contact" },
-  { name: "Sample Project — Retail Store", industry: "E-commerce", services: ["E-commerce", "SEO"], description: "A high-converting online store with a seamless checkout across devices.", tech: ["WooCommerce", "WordPress", "PHP"], image: ecommerce.url, href: "#contact" },
-  { name: "Sample Project — AI Assistant", industry: "Customer Service", services: ["AI Chatbot", "Automation"], description: "An intelligent assistant that answers customers 24/7 and automates routine support.", tech: ["Next.js", "AI", "Node.js"], image: ai.url, href: "#contact" },
-  { name: "Sample Project — Travel App", industry: "Tourism", services: ["Mobile App", "UI/UX"], description: "A cross-platform booking app connecting travellers with experiences in Nepal.", tech: ["React Native", "Laravel"], image: mobile.url, href: "#contact" },
+  { name: "Prabhu Insurance", industry: "Insurance", description: "Insurance products, company information and customer resources for Prabhu Insurance Limited.", domain: "prabhuinsurance.com", image: prabhu.url, href: "https://prabhuinsurance.com/" },
+  { name: "SmartPaani", industry: "Water & Sustainability", description: "Water filtration, rainwater harvesting and sustainable water solutions for homes, schools and businesses.", domain: "smartpaani.com", image: smartpaani.url, href: "https://smartpaani.com/" },
+  { name: "Top Himalaya Guides", industry: "Travel & Adventure", description: "Mountaineering expeditions, trekking adventures and mountain training with guides from Nepal.", domain: "himalayaguides.com", image: himalaya.url, href: "https://www.himalayaguides.com/" },
+  { name: "Dignity Initiative", industry: "Research & Advocacy", description: "Research, publications and initiatives supporting Dalit rights, equality and dignity in Nepal.", domain: "dignityinitiatives.org", image: dignity.url, href: "https://dignityinitiatives.org/" },
+  { name: "Water Engineering & Training Centre", industry: "Laboratory & Environment", description: "Laboratory testing, environmental monitoring and training services across water, food and construction materials.", domain: "wetcpl.com", image: wetc.url, href: "https://wetcpl.com/" },
 ];
 
+// SAMPLE CONTENT — replace with real client logos and approved testimonials.
 export const clients = ["Client One", "Himal Group", "Sample Bank", "Everest Retail", "Client Five", "Summit Travels", "Sample Edu", "Valley Health"];
 
 export const testimonials = [

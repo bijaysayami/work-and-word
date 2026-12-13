@@ -105,24 +105,22 @@ function ProjectCard({ p, i }: { p: (typeof projects)[number]; i: number }) {
     const r = e.currentTarget.getBoundingClientRect();
     ry.set(((e.clientX - r.left) / r.width - 0.5) * 8); rx.set(-((e.clientY - r.top) / r.height - 0.5) * 8);
   };
-  const wide = i % 3 === 0;
+  const wide = i === 0;
   return (
     <motion.article variants={reveal} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }} className={wide ? "md:col-span-2" : ""}>
       <motion.div onMouseMove={onMove} onMouseLeave={() => { rx.set(0); ry.set(0); }} style={{ rotateX: rx, rotateY: ry, transformPerspective: 1200 }} className="group relative overflow-hidden rounded-3xl border border-border bg-card">
-        <div className={`overflow-hidden ${wide ? "aspect-[21/9]" : "aspect-[4/3]"}`}>
-          <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-        </div>
-        <div className="absolute inset-0 bg-linear-to-t from-background via-background/40 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
+        <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Preview ${p.name} website (opens in a new tab)`} className="block aspect-video overflow-hidden border-b border-border">
+          <img src={p.image} alt={`${p.name} homepage preview`} loading="lazy" width={1366} height={768} className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105" />
+        </a>
+        <div className="p-6 md:p-10">
           <div className="mb-3 flex flex-wrap gap-2 text-xs">
             <span className="rounded-full bg-primary px-3 py-1 text-primary-foreground">{p.industry}</span>
-            {p.services.map((s) => <span key={s} className="rounded-full border border-border bg-background/50 px-3 py-1 backdrop-blur">{s}</span>)}
           </div>
           <h3 className="font-display text-2xl font-semibold md:text-4xl">{p.name}</h3>
           <p className="mt-2 max-w-xl text-muted-foreground">{p.description}</p>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-sm text-secondary">{p.tech.join(" · ")}</p>
-            <a href={p.href} className="inline-flex items-center gap-1 text-sm font-medium text-primary-glow">View project <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1" /></a>
+            <p className="text-sm text-muted-foreground">{p.domain}</p>
+            <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${p.name} website (opens in a new tab)`} className="inline-flex items-center gap-1 text-sm font-medium text-primary-glow">Visit website <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1" /></a>
           </div>
         </div>
       </motion.div>
