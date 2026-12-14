@@ -28,4 +28,19 @@ describe("project enquiry validation", () => {
     const result = projectEnquirySchema.safeParse({ ...validEnquiry, projectType: "Unknown" });
     expect(result.success).toBe(false);
   });
+
+  it("rejects an invalid sender email", () => {
+    const result = projectEnquirySchema.safeParse({ ...validEnquiry, email: "not-an-email" });
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects an empty name", () => {
+    const result = projectEnquirySchema.safeParse({ ...validEnquiry, name: "   " });
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects project details longer than 3000 characters", () => {
+    const result = projectEnquirySchema.safeParse({ ...validEnquiry, details: "a".repeat(3001) });
+    expect(result.success).toBe(false);
+  });
 });
