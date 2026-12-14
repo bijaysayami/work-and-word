@@ -360,6 +360,16 @@ export function Contact() {
           <div>
             <img src={logo} alt="Codeilo" className="h-6 w-auto" />
             <p className="mt-4 max-w-sm">Digital engineering, mobile, growth marketing and AI — from Nepal to Australia and the UAE.</p>
+            <nav aria-label="Footer social profiles" className="mt-5 flex flex-wrap gap-3">
+              <a href="https://www.facebook.com/codeilo" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-background/60 px-4 py-2.5 transition-colors hover:border-primary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+                <Facebook aria-hidden="true" className="h-4 w-4 text-primary-glow" />
+                Facebook
+              </a>
+              <a href="https://np.linkedin.com/company/codeilo-solutions" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-background/60 px-4 py-2.5 transition-colors hover:border-primary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+                <Linkedin aria-hidden="true" className="h-4 w-4 text-primary-glow" />
+                LinkedIn
+              </a>
+            </nav>
           </div>
           <nav aria-label="Footer">
             <p className="mb-3 font-display text-foreground">Explore</p>
