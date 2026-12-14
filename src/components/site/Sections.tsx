@@ -5,7 +5,7 @@ import { ArrowUpRight, Facebook, Linkedin, Mail, MapPin, Pause, Phone, Play, Quo
 import logo from "@/assets/codeilo-logo.svg";
 import { ContactForm } from "./ContactForm";
 import { Reveal } from "./Reveal";
-import { projects, clients, testimonials } from "./data";
+import { projects, partners, testimonials } from "./data";
 
 const reveal = { hidden: { opacity: 0, y: 40 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const } } };
 
@@ -231,7 +231,7 @@ export function Approach() {
 }
 
 export function Clients() {
-  const row = [...clients, ...clients];
+  const row = [...partners, ...partners];
   return (
     <section id="clients" className="border-y border-border py-24">
       <Reveal className="mx-auto max-w-7xl px-6 text-center">
@@ -240,9 +240,9 @@ export function Clients() {
       </Reveal>
       <div className="group relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
         <div className="animate-marquee flex w-max gap-6 group-hover:[animation-play-state:paused]">
-          {row.map((c, i) => (
-            <div key={i} aria-hidden={i >= clients.length} className="flex h-24 w-56 shrink-0 items-center justify-center rounded-2xl border border-border bg-card/60 font-display text-lg font-semibold text-muted-foreground grayscale transition hover:border-primary hover:text-foreground">
-              {c}
+          {row.map((p, i) => (
+            <div key={i} aria-hidden={i >= partners.length} className="flex h-28 w-64 shrink-0 items-center justify-center rounded-2xl border border-border bg-foreground/95 p-6 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/25">
+              <img src={p.logo} alt={`${p.name} logo`} className="max-h-16 max-w-full object-contain" />
             </div>
           ))}
         </div>

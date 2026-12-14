@@ -9,3 +9,4 @@
 - [x] Add and check Facebook and LinkedIn links using the owner’s supplied profile URLs.
 - [x] Add a moving, mouse-reactive banner background with pause and reduced-motion support.
 - [x] Check banner motion, pointer response and mobile layout.
+- [x] Add the owner-supplied partner logos to the clients section and check them on desktop and mobile.
