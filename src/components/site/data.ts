@@ -2,7 +2,7 @@ import prabhu from "@/assets/portfolio-prabhu-insurance-updated.png.asset.json";
 import smartpaani from "@/assets/portfolio-smartpaani.png.asset.json";
 import himalaya from "@/assets/portfolio-himalaya-guides.png.asset.json";
 import dignity from "@/assets/portfolio-dignity-initiative.png.asset.json";
-import genesis from "@/assets/portfolio-genesis-entertainment.png.asset.json";
+import genesis from "@/assets/portfolio-genesis-entertainment-v2.jpg.asset.json";
 
 import partnerSmartpaani from "@/assets/partner-smartpaani.png.asset.json";
 import partnerNirvana from "@/assets/partner-nirvana-academy.png.asset.json";
