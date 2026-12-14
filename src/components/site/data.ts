@@ -1,4 +1,4 @@
-import prabhu from "@/assets/portfolio-prabhu-insurance.png.asset.json";
+import prabhu from "@/assets/portfolio-prabhu-insurance-updated.png.asset.json";
 import smartpaani from "@/assets/portfolio-smartpaani.png.asset.json";
 import himalaya from "@/assets/portfolio-himalaya-guides.png.asset.json";
 import dignity from "@/assets/portfolio-dignity-initiative.png.asset.json";
