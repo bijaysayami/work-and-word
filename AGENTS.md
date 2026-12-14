@@ -36,3 +36,5 @@ use the editor.
 - Contact enquiries use TanStack server functions with shared validation and Lovable Cloud storage so browser code never handles privileged credentials.
 - Desktop brand cursors use CSS SVG cursor images with native fallbacks; retain text and disabled cursors so controls remain recognizable.
 - Page-level horizontal overflow clipping uses `overflow-x-clip`, never `overflow-x-hidden`, because an `overflow: hidden` ancestor becomes a scroll container and silently disables `position: sticky`.
+
+- Standalone hosting exports keep original compiled CSS and markup, with independent vanilla JavaScript and private PHP enquiry storage; this preserves appearance without requiring React on the external host.

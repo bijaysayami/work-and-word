@@ -12,6 +12,7 @@
 - [x] Add the owner-supplied partner logos to the clients section and check them on desktop and mobile.
 - [x] Replace sample testimonials with the owner-supplied real client quotes and check them on desktop and mobile.
 - [x] Verify the existing project enquiry validation tests.
-- [ ] Prepare a standalone HTML/CSS/JavaScript site with a PHP form handler — waiting for hosting details.
-- [ ] Send enquiries to info@codeilo.com and thank-you confirmations to visitors — waiting for the hosting email method.
+- [x] Prepare a downloadable standalone HTML/CSS/JavaScript site with a PHP form handler and hosting instructions.
+- [ ] Verify live enquiries to info@codeilo.com and thank-you confirmations on external hosting — SMTP settings and upload needed; local test passed.
 - [x] Remove the pause control so the banner background motion plays for everyone.
+- [x] Compare the standalone version with the current design and check animations on desktop and mobile.
