@@ -14,3 +14,4 @@
 - [x] Verify the existing project enquiry validation tests.
 - [ ] Prepare a standalone HTML/CSS/JavaScript site with a PHP form handler — waiting for hosting details.
 - [ ] Send enquiries to info@codeilo.com and thank-you confirmations to visitors — waiting for the hosting email method.
+- [x] Remove the pause control so the banner background motion plays for everyone.

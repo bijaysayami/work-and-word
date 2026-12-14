@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, useScroll, AnimatePresence } from "framer-motion";
 import { useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { useHydrated } from "@tanstack/react-router";
-import { ArrowUpRight, Facebook, Linkedin, Mail, MapPin, Pause, Phone, Play, Quote } from "lucide-react";
+import { ArrowUpRight, Facebook, Linkedin, Mail, MapPin, Phone, Quote } from "lucide-react";
 import logo from "@/assets/codeilo-logo.svg";
 import { ContactForm } from "./ContactForm";
 import { Reveal } from "./Reveal";
@@ -45,15 +45,13 @@ export function Hero() {
   const motionPreference = useReducedMotion();
   const reduce = hydrated && motionPreference;
   const mx = useMotionValue(0), my = useMotionValue(0);
-  const [backgroundPaused, setBackgroundPaused] = useState(false);
-  const backgroundStill = reduce || backgroundPaused;
   const sx = useSpring(mx, { stiffness: 50, damping: 20 }), sy = useSpring(my, { stiffness: 50, damping: 20 });
   const ox = useTransform(sx, (v) => v * 110), oy = useTransform(sy, (v) => v * 85);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
   const onMove = (e: MouseEvent<HTMLElement>) => {
-    if (backgroundStill) return;
+    if (reduce) return;
     const bounds = e.currentTarget.getBoundingClientRect();
     mx.set((e.clientX - bounds.left) / bounds.width - 0.5);
     my.set((e.clientY - bounds.top) / bounds.height - 0.5);
@@ -63,9 +61,9 @@ export function Hero() {
   return (
     <section ref={heroRef} id="top" onMouseMove={onMove} onMouseLeave={resetPointer} className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-24">
       <div className="grid-lines absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-      <motion.div aria-hidden="true" style={{ x: backgroundStill ? 0 : ox, y: backgroundStill ? 0 : oy }} className="pointer-events-none absolute right-[-10%] top-[10%] h-[40rem] w-[40rem] rounded-full bg-primary/40 blur-[120px]" />
-      <motion.div aria-hidden="true" style={{ x: backgroundStill ? 0 : oy, y: backgroundStill ? 0 : ox }} className="pointer-events-none absolute bottom-[-20%] left-[-10%] h-[30rem] w-[30rem] rounded-full bg-secondary/25 blur-[120px]" />
-      <motion.div aria-hidden="true" data-testid="hero-interactive-background" data-paused={backgroundStill ? "true" : "false"} style={{ x: backgroundStill ? 0 : ox, y: backgroundStill ? 0 : oy }} className="hero-orbits pointer-events-none absolute -right-[30%] top-[5%] h-[90%] w-[120%] text-primary-glow opacity-50 md:-right-[12%] md:w-[75%]">
+      <motion.div aria-hidden="true" style={{ x: reduce ? 0 : ox, y: reduce ? 0 : oy }} className="pointer-events-none absolute right-[-10%] top-[10%] h-[40rem] w-[40rem] rounded-full bg-primary/40 blur-[120px]" />
+      <motion.div aria-hidden="true" style={{ x: reduce ? 0 : oy, y: reduce ? 0 : ox }} className="pointer-events-none absolute bottom-[-20%] left-[-10%] h-[30rem] w-[30rem] rounded-full bg-secondary/25 blur-[120px]" />
+      <motion.div aria-hidden="true" data-testid="hero-interactive-background" style={{ x: reduce ? 0 : ox, y: reduce ? 0 : oy }} className="hero-orbits pointer-events-none absolute -right-[30%] top-[5%] h-[90%] w-[120%] text-primary-glow opacity-50 md:-right-[12%] md:w-[75%]">
         <svg viewBox="0 0 900 900" className="h-full w-full overflow-visible" fill="none">
           <defs>
             <linearGradient id="hero-orbit-gradient" x1="0" y1="0" x2="1" y2="1">
@@ -108,10 +106,6 @@ export function Hero() {
           <a href="#capabilities" className="rounded-full border border-border px-7 py-3.5 font-medium transition hover:bg-card">Explore Our Capabilities</a>
         </motion.div>
       </motion.div>
-      {!reduce && <button type="button" onClick={() => { resetPointer(); setBackgroundPaused(!backgroundPaused); }} aria-pressed={backgroundPaused} className="absolute bottom-6 right-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
-        {backgroundPaused ? <Play aria-hidden="true" className="h-3.5 w-3.5" /> : <Pause aria-hidden="true" className="h-3.5 w-3.5" />}
-        {backgroundPaused ? "Resume background motion" : "Pause background motion"}
-      </button>}
     </section>
   );
 }

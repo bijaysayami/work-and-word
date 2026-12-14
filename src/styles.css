@@ -144,7 +144,6 @@
 @utility animate-marquee { animation: marquee 40s linear infinite; }
 .hero-orbit-spin, .hero-orbit-counter { transform-origin: 450px 450px; animation: hero-orbit-turn 45s linear infinite; }
 .hero-orbit-counter { animation-duration: 65s; animation-direction: reverse; }
-.hero-orbits[data-paused="true"] g { animation-play-state: paused; }
 @keyframes hero-orbit-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
   .hero-orbit-spin, .hero-orbit-counter { animation: none; }
