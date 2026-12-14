@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="overflow-x-hidden">
+    <main className="overflow-x-clip">
       <Nav />
       <ScrollProgress />
       <Hero />

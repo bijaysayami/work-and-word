@@ -277,11 +277,13 @@ export function Testimonials() {
 export function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-7xl scroll-mt-20 px-6 pb-16 pt-32">
-      <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card/30 p-6 md:p-10 lg:p-14">
-        <div className="grid-lines absolute inset-0 opacity-20 [mask-image:linear-gradient(to_bottom_right,black,transparent_70%)]" />
-        <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-[100px]" />
+      <div className="relative rounded-[2.5rem] border border-border bg-card/30 p-6 md:p-10 lg:p-14">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2.5rem]">
+          <div className="grid-lines absolute inset-0 opacity-20 [mask-image:linear-gradient(to_bottom_right,black,transparent_70%)]" />
+          <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-[100px]" />
+        </div>
         <div className="relative grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <Reveal direction="left" className="lg:sticky lg:top-28">
+          <Reveal direction="left">
             <Eyebrow>Contact Codeilo</Eyebrow>
             <h2 className="font-display text-4xl font-semibold leading-tight md:text-6xl">Think beyond digital. <span className="text-gradient">Build what's next.</span></h2>
             <p className="mt-6 max-w-md text-lg text-muted-foreground">Have an idea, a challenge or a project in mind? Share the details and let's explore what's possible.</p>
@@ -348,7 +350,7 @@ export function Contact() {
               </div>
             </div>
           </Reveal>
-          <Reveal direction="right" delay={0.12}>
+          <Reveal direction="right" delay={0.12} className="lg:sticky lg:top-24">
             <ContactForm />
           </Reveal>
         </div>

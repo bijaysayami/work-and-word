@@ -35,3 +35,4 @@ use the editor.
 - Decorative hero orbit motion uses lightweight SVG/CSS with Framer Motion pointer springs; keep it non-interactive and always playing, with reduced-motion preferences still honoured, to preserve readable, accessible content.
 - Contact enquiries use TanStack server functions with shared validation and Lovable Cloud storage so browser code never handles privileged credentials.
 - Desktop brand cursors use CSS SVG cursor images with native fallbacks; retain text and disabled cursors so controls remain recognizable.
+- Page-level horizontal overflow clipping uses `overflow-x-clip`, never `overflow-x-hidden`, because an `overflow: hidden` ancestor becomes a scroll container and silently disables `position: sticky`.
