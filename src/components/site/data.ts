@@ -30,9 +30,24 @@ export const partners = [
   { name: "ICIMOD", logo: partnerIcimod.url },
 ];
 
-// SAMPLE CONTENT — replace with real approved testimonials.
+// Owner-supplied client testimonials, quoted verbatim.
 export const testimonials = [
-  { quote: "Codeilo understood our business before writing a single line of code. The platform they built changed how we operate.", name: "Sample Client", role: "CEO, Sample Company" },
-  { quote: "Fast, thoughtful and genuinely creative. Our new website brought in more enquiries in the first month than the previous year.", name: "Sample Client", role: "Marketing Head, Sample Retail" },
-  { quote: "Their automation work saved our team hours every single day. A true long-term technology partner.", name: "Sample Client", role: "Operations Director, Sample Group" },
+  {
+    quote:
+      "Working with Codeilo Solutions has been a positive experience. They understood our requirements well and helped us bring our ideas to life through a professional website. What we appreciate most is their willingness to listen, understand our needs, and provide support whenever required. It's been great having a reliable technology partner.",
+    name: "Rup Sunar",
+    role: "Chairman, Dignity Initiative",
+  },
+  {
+    quote:
+      "Codeilo Solutions has been a dependable technology partner for us. Their team understands the technical requirements, responds well to feedback, and is always willing to find practical solutions. We appreciate their commitment to delivering quality work and providing ongoing support. It's reassuring to work with a team that takes ownership of its responsibilities.",
+    name: "Nilhari Nepal",
+    role: "IT Head, Prabhu Insurance",
+  },
+  {
+    quote:
+      "From the initial discussions to the final delivery, the team at Codeilo Solutions has been easy to work with. They took the time to understand what we wanted and translated our requirements into a website that serves our needs. Their collaborative approach and attention to detail made the overall experience smooth and comfortable.",
+    name: "Jyostna Lama Khadka",
+    role: "General Manager, Smart Paani",
+  },
 ];
