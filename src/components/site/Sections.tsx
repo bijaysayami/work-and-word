@@ -257,7 +257,7 @@ export function Testimonials() {
         <Quote className="mx-auto mb-8 h-12 w-12 text-primary-glow" />
         <AnimatePresence mode="wait">
           <motion.figure key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5 }}>
-            <blockquote className="font-display text-2xl font-medium leading-snug md:text-4xl">“{t.quote}”</blockquote>
+            <blockquote className="font-display text-xl font-medium leading-snug md:text-3xl">“{t.quote}”</blockquote>
             <figcaption className="mt-8">
               <span className="block font-semibold">{t.name}</span>
               <span className="text-sm text-muted-foreground">{t.role}</span>
