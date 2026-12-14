@@ -91,7 +91,7 @@ export function Hero() {
       </motion.div>
       <motion.div style={{ y: reduce ? 0 : heroY, opacity: reduce ? 1 : heroOpacity }} className="relative mx-auto w-full max-w-7xl px-6">
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-8 inline-flex rounded-full border border-border bg-card/50 px-4 py-1.5 text-xs text-muted-foreground">
-          15 Years of Building Digital Possibilities · Kathmandu, Nepal
+          15 Years of Building Digital Possibilities
         </motion.p>
         <h1 className="max-w-5xl font-display text-5xl font-semibold leading-[1.02] tracking-tight md:text-8xl">
           {words.map((w, i) => (
