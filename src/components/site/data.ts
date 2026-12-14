@@ -2,7 +2,7 @@ import prabhu from "@/assets/portfolio-prabhu-insurance-updated.png.asset.json";
 import smartpaani from "@/assets/portfolio-smartpaani.png.asset.json";
 import himalaya from "@/assets/portfolio-himalaya-guides.png.asset.json";
 import dignity from "@/assets/portfolio-dignity-initiative.png.asset.json";
-import wetc from "@/assets/portfolio-wetc.png.asset.json";
+import genesis from "@/assets/portfolio-genesis-entertainment.png.asset.json";
 
 import partnerSmartpaani from "@/assets/partner-smartpaani.png.asset.json";
 import partnerNirvana from "@/assets/partner-nirvana-academy.png.asset.json";
@@ -17,7 +17,7 @@ export const projects = [
   { name: "SmartPaani", industry: "Water & Sustainability", description: "Water filtration, rainwater harvesting and sustainable water solutions for homes, schools and businesses.", domain: "smartpaani.com", image: smartpaani.url, href: "https://smartpaani.com/" },
   { name: "Top Himalaya Guides", industry: "Travel & Adventure", description: "Mountaineering expeditions, trekking adventures and mountain training with guides from Nepal.", domain: "himalayaguides.com", image: himalaya.url, href: "https://www.himalayaguides.com/" },
   { name: "Dignity Initiative", industry: "Research & Advocacy", description: "Research, publications and initiatives supporting Dalit rights, equality and dignity in Nepal.", domain: "dignityinitiatives.org", image: dignity.url, href: "https://dignityinitiatives.org/" },
-  { name: "Water Engineering & Training Centre", industry: "Laboratory & Environment", description: "Laboratory testing, environmental monitoring and training services across water, food and construction materials.", domain: "wetcpl.com", image: wetc.url, href: "https://wetcpl.com/" },
+  { name: "Genesis Entertainment", industry: "Entertainment & Events", description: "Premium entertainment for private functions, corporate events, venues, hotels, clubs, festivals and weddings, with experienced DJs and tribute artists.", domain: "genesisent.com.au", image: genesis.url, href: "https://genesisent.com.au/" },
 ];
 
 // Owner-supplied partner organisations Codeilo has worked with.
